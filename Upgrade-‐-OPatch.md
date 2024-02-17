@@ -1,24 +1,71 @@
-### Apply Oracle Patch
+## Apply Oracle Patch
 
-
-1. Upgrade OPatch software
+### Upgrade OPatch software
+1. replace files under $ORACLE_HOME/OPatch/
 ```
 $ cp -r /root/software/Oracle10g_v10205/patch_10205/p6880880_102000_LINUX/ /opt/oracle/source/
 $ chown -R oracle:oinstall /opt/oracle/source/
 $ rm -rf /opt/oracle/product/10.2.0.db_1/OPatch/*
 $ cp -r /opt/oracle/source/p6880880_102000_LINUX/OPatch/* /opt/oracle/product/10.2.0.db_1/OPatch/
+```
+2. set permissions
+```
 $ chown -R oracle:oinstall /opt/oracle/product/10.2.0.db_1/OPatch/*
 $ chmod u+x /opt/oracle/product/10.2.0.db_1/OPatch/opatch
 ```
+### get command's help
+
+```
+$ su - oracle
+$ $ORACLE_HOME/OPatch/opatch -help
+Invoking OPatch 10.2.0.5.1
+
+Oracle Interim Patch Installer version 10.2.0.5.1
+Copyright (c) 2007, Oracle Corporation.  All rights reserved.
 
 
-2. Opatch Apply to current version
+Usage: opatch [ -help ] [ -r[eport] ] [ command ]
+
+            command := apply
+                       lsinventory
+                       napply
+                       nrollback
+                       rollback
+                       query
+                       version
+                       prereq
+                       util
+
+<global_arguments> := -help       Displays the help message for the command.
+                       -report     Print the actions without executing.
+
+example:
+   'opatch -help'
+   'opatch apply -help'
+   'opatch lsinventory -help'
+   'opatch napply -help'
+   'opatch nrollback -help'
+   'opatch rollback -help'
+   'opatch prereq -help'
+   'opatch util -help'
+
+OPatch succeeded.
+```
+
+
+###  Apply patches
+
 ```
 $ cp -r /root/software/Oracle10g_v10205/patch_10205/p12419392_10205_Linux-x86-64/  /opt/oracle/source/
 $ chown -R oracle:oinstall /opt/oracle/source/
 $ su - oracle
 $ cd /opt/oracle/source/p12419392_10205_Linux-x86-64/12419392
 $ $ORACLE_HOME/OPatch/opatch apply
+```
+
+### check applied patches
+```
+$ su - oracle
 $ $ORACLE_HOME/OPatch/opatch lsinventory -patch
 Invoking OPatch 10.2.0.5.1
 
@@ -60,3 +107,4 @@ Unique Patch ID:  13794201
 
 --------------------------------------------------------------------------------
 ```
+
