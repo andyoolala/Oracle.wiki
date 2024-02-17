@@ -1,6 +1,4 @@
-## Upgrade Oracle
-
-### Upgrade to version 10.2.0.5
+## Upgrade to version 10.2.0.5
 
 ```diff
 $ cp -r /root/software/Oracle10g_v10205/patch_10205/p8202632_10205_Linux /opt/oracle/source/
@@ -16,7 +14,6 @@ $ vi patchset_andyj.rsp
 $ cd /opt/oracle/source/p8202632_10205_Linux/Disk1
 $ ./runInstaller –silent –responseFile /opt/oracle/source/p8202632_10205_Linux/Disk1/response/patchset_andyj.rsp
 # run on gui
-
 $ su - root
 $ /opt/oracle/product/10.2.0.db_1/root.sh
 Running Oracle 10g root.sh script...
@@ -40,8 +37,6 @@ Entries will be added to the /etc/oratab file as needed by
 Database Configuration Assistant when a database is created
 Finished running generic part of root.sh script.
 Now product-specific root actions will be performed.
-
-
 ```
 
 
